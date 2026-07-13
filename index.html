@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blooming Lavender</title>
+  <style>
+    *,
+    *::after,
+    *::before {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark-color: #000;
+    }
+
+    body {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: var(--dark-color);
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .night {
+      position: fixed;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100%;
+      filter: blur(0.1vmin);
+      background-image: 
+        radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), 
+        radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), 
+        repeating-linear-gradient(220deg, black 0px, black 19px, transparent 19px, transparent 22px), 
+        repeating-linear-gradient(189deg, black 0px, black 19px, transparent 19px, transparent 22px), 
+        repeating-linear-gradient(148deg, black 0px, black 19px, transparent 19px, transparent 22px), 
+        linear-gradient(90deg, #00fffa, #f0f0f0);
+    }
+
+    .flowers {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 100vh;
+    }
+
+    .flower {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      transition: transform 2s ease-in-out;
+    }
+
+    .not-loaded .flower {
+      transform: scale(0) translateY(20vmin);
+    }
+
+    /* Increased Stem Height for Lavender */
+    .flower__line {
+      width: 1vmin;
+      height: 80vmin; 
+      background: linear-gradient(to top, transparent, #68b34a);
+      border-radius: 4vmin;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Taller container for the stacked lavender spike */
+    .flower__leafs {
+      position: relative;
+      width: 8vmin;
+      height: 28vmin;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 2;
+      bottom: -5vmin;
+    }
+
+    /* Smaller, purple petals for lavender */
+    .flower__leaf {
+      position: absolute;
+      width: 3.5vmin;
+      height: 7vmin;
+      background: linear-gradient(to bottom, #d580ff, #6200ea);
+      border-radius: 50% 50% 20% 20%;
+      transform-origin: bottom center;
+      transition: all 2s ease-in-out;
+      box-shadow: 0 0 2vmin rgba(156, 39, 176, 0.6);
+    }
+
+    /* Stacking the petals up the stem, alternating left and right */
+    .flower__leaf--1 { bottom: 22vmin; transform: rotate(-20deg); left: 0.5vmin; }
+    .flower__leaf--2 { bottom: 20vmin; transform: rotate(20deg); right: 0.5vmin; }
+    .flower__leaf--3 { bottom: 15vmin; transform: rotate(-35deg); left: -0.5vmin; }
+    .flower__leaf--4 { bottom: 13vmin; transform: rotate(35deg); right: -0.5vmin; }
+    .flower__leaf--5 { bottom: 8vmin; transform: rotate(-45deg); left: -1vmin; }
+    .flower__leaf--6 { bottom: 6vmin; transform: rotate(45deg); right: -1vmin; }
+    .flower__leaf--7 { bottom: 1vmin; transform: rotate(-55deg); left: -1.5vmin; }
+    .flower__leaf--8 { bottom: -1vmin; transform: rotate(55deg); right: -1.5vmin; }
+
+    /* The starting position before the bloom animation */
+    .not-loaded .flower__leaf {
+      transform: rotate(0deg) scale(0);
+      opacity: 0;
+    }
+
+    /* Adjusted Center Glow */
+    .flower__white-circle {
+      position: absolute;
+      bottom: 8vmin;
+      width: 3vmin;
+      height: 3vmin;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 4vmin #fff, 0 0 8vmin #d580ff;
+      z-index: 3;
+      transition: transform 2s ease-in-out;
+    }
+
+    .not-loaded .flower__white-circle {
+      transform: scale(0);
+    }
+  </style>
+</head>
+<body class="not-loaded">
+  <div class="night"></div>
+  <div class="flowers">
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <!-- Added 4 more petals to create the lavender spike -->
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__leaf flower__leaf--7"></div>
+        <div class="flower__leaf flower__leaf--8"></div>
+        <div class="flower__white-circle"></div>
+      </div>
+      <div class="flower__line"></div>
+    </div>
+  </div>
+
+  <script>
+    window.onload = () => {
+      const c = setTimeout(() => {
+        document.body.classList.remove("not-loaded");
+        clearTimeout(c);
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
